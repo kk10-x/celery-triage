@@ -1,5 +1,7 @@
 # celery-triage
 
+[![demo](https://img.shields.io/badge/demo-live-brightgreen)](https://bella.taile86535.ts.net:10000/celery-triage/)
+
 Groups failed Celery tasks by root cause instead of by timestamp, so a backend team can see "one payment gateway timeout, 13 occurrences" instead of scrolling 13 identical-looking log lines. Django admin and Flower show you *that* a task failed; this shows you *which failures are actually the same bug*.
 
 ![Dashboard](assets/dashboard.png)
@@ -96,7 +98,7 @@ cp .env.example .env   # set DJANGO_SECRET_KEY and POSTGRES_PASSWORD
 docker compose -f docker-compose.deploy.yml up -d --build
 ```
 
-Serves on `127.0.0.1:8180` by default — put your own reverse proxy in front of it.
+Serves on `127.0.0.1:8180` by default — put your own reverse proxy in front of it. This is exactly how the [live demo](https://bella.taile86535.ts.net:10000/celery-triage/) runs, path-routed through [bella-ingress](https://github.com/kk10-x/bella-ingress).
 
 ## Why I built this
 
