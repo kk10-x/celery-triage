@@ -1,0 +1,9 @@
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+exclude = ["migrations"]
+
+[tool.ruff.lint]
+# RUF012 (mutable class attrs) fires on ordinary Django/DRF idioms
+# (list_display, Meta.fields, model choices) — not a real bug there.
+ignore = ["RUF012"]
