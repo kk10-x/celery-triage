@@ -9,3 +9,6 @@ node_modules/
 dist/
 build/
 .DS_Store
+db.sqlite3
+*.log
+.claude/
