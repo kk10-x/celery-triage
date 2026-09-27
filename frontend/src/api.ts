@@ -1,9 +1,15 @@
 import type { FailedTask, FailureFingerprintDetail, FingerprintStatus, Paginated, FailureFingerprint } from "./types";
 
-const BASE = "/api";
+// URLs are resolved relative to the app's mount point (document.baseURI), so
+// the same bundle works at "/" in local dev and under "/celery-triage/"
+// behind bella-ingress, which strips the prefix. Never use root-absolute
+// "/api/..." paths — those would ignore the mount prefix.
+function mountUrl(path: string): URL {
+  return new URL(path, document.baseURI);
+}
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
-  const response = await fetch(`${BASE}${path}`, {
+  const response = await fetch(mountUrl(`api${path}`), {
     headers: { "Content-Type": "application/json" },
     ...init,
   });

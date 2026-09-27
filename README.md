@@ -74,7 +74,7 @@ npm run dev
 
 Open http://localhost:5173. No Postgres or Redis needed for this — Celery runs tasks synchronously in-process (`CELERY_TASK_ALWAYS_EAGER=True`) and Django defaults to SQLite.
 
-To run it closer to production (real broker, separate worker process, Postgres):
+To run it closer to production (real broker, separate worker process, Postgres), with the frontend and backend still as separate dev servers:
 
 ```bash
 docker-compose up --build
@@ -86,6 +86,17 @@ Run the backend tests with:
 cd backend
 pytest
 ```
+
+### Deploying as a single service
+
+`docker-compose.deploy.yml` builds one image (`Dockerfile`, repo root) that bundles the built React app into Django itself via WhiteNoise — one process, one port, API and frontend same-origin. This is the shape a reverse proxy expects: one backend port per project.
+
+```bash
+cp .env.example .env   # set DJANGO_SECRET_KEY and POSTGRES_PASSWORD
+docker compose -f docker-compose.deploy.yml up -d --build
+```
+
+Serves on `127.0.0.1:8180` by default — put your own reverse proxy in front of it.
 
 ## Why I built this
 
