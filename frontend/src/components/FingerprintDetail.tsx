@@ -70,14 +70,14 @@ export function FingerprintDetail({ fingerprintId, onBack, onChanged }: Props) {
 
       <div className="mt-4 rounded-lg border border-border bg-surface p-4">
         <div className="flex items-start justify-between gap-4">
-          <div>
+          <div className="min-w-0 break-all">
             <p className="font-mono text-xs text-foreground-muted">{fingerprint.task_name}</p>
             <h2 className="text-lg font-semibold">{fingerprint.exception_type}</h2>
           </div>
           <FingerprintStatusBadge status={fingerprint.status} />
         </div>
 
-        <dl className="mt-3 flex gap-6 text-xs text-foreground-muted">
+        <dl className="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-xs text-foreground-muted">
           <div>
             <dt className="inline">Occurrences: </dt>
             <dd className="inline font-medium text-foreground">{fingerprint.occurrence_count}</dd>
@@ -110,7 +110,7 @@ export function FingerprintDetail({ fingerprintId, onBack, onChanged }: Props) {
             {replaying ? "Replaying…" : `Replay ${fingerprint.pending_count} pending`}
           </button>
 
-          <div className="ml-auto flex gap-2">
+          <div className="ml-auto flex flex-wrap gap-2 max-sm:ml-0">
             {fingerprint.status !== "resolved" && (
               <button
                 onClick={() => setStatus("resolveFingerprint")}

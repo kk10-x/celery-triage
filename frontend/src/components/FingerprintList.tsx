@@ -51,8 +51,8 @@ export function FingerprintList({ fingerprints, activeTab, onTabChange, onSelect
         <p className="py-8 text-center text-sm text-foreground-muted">No failures in this view.</p>
       ) : (
         <div className="overflow-hidden rounded-lg border border-border">
-          <table className="w-full text-left text-sm">
-            <thead>
+          <table className="w-full text-left text-sm max-sm:block">
+            <thead className="max-sm:hidden">
               <tr className="border-b border-border bg-surface text-xs uppercase tracking-wide text-foreground-muted">
                 <th className="px-4 py-2 font-medium">Task</th>
                 <th className="px-4 py-2 font-medium">Exception</th>
@@ -62,23 +62,30 @@ export function FingerprintList({ fingerprints, activeTab, onTabChange, onSelect
                 <th className="px-4 py-2 font-medium text-right">Last seen</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody className="max-sm:block">
               {fingerprints.map((fp) => (
                 <tr
                   key={fp.id}
                   onClick={() => onSelect(fp.id)}
-                  className="cursor-pointer border-b border-border last:border-b-0 hover:bg-surface"
+                  className="cursor-pointer border-b border-border last:border-b-0 hover:bg-surface max-sm:grid max-sm:grid-cols-[1fr_auto] max-sm:gap-x-3 max-sm:gap-y-1.5 max-sm:p-3"
                 >
-                  <td className="px-4 py-3 font-mono text-xs text-foreground-muted">{fp.task_name}</td>
-                  <td className="px-4 py-3 font-medium">{fp.exception_type}</td>
-                  <td className="px-4 py-3">
+                  <td className="px-4 py-3 font-mono text-xs text-foreground-muted max-sm:order-2 max-sm:col-span-2 max-sm:break-all max-sm:p-0">{fp.task_name}</td>
+                  <td className="px-4 py-3 font-medium max-sm:order-1 max-sm:break-all max-sm:p-0">{fp.exception_type}</td>
+                  <td className="px-4 py-3 max-sm:order-1 max-sm:justify-self-end max-sm:p-0">
                     <FingerprintStatusBadge status={fp.status} />
                   </td>
-                  <td className="px-4 py-3 text-right tabular-nums">{fp.occurrence_count}</td>
-                  <td className="px-4 py-3 text-right tabular-nums text-status-open">
+                  <td className="px-4 py-3 text-right tabular-nums max-sm:order-3 max-sm:p-0 max-sm:text-left">
+                    <span className="text-xs text-foreground-muted sm:hidden">Occurrences </span>
+                    {fp.occurrence_count}
+                  </td>
+                  <td className="px-4 py-3 text-right tabular-nums text-status-open max-sm:order-3 max-sm:p-0">
+                    <span className="text-xs text-foreground-muted sm:hidden">Pending </span>
                     {fp.pending_count > 0 ? fp.pending_count : "—"}
                   </td>
-                  <td className="px-4 py-3 text-right text-xs text-foreground-muted">{relativeTime(fp.last_seen)}</td>
+                  <td className="px-4 py-3 text-right text-xs text-foreground-muted max-sm:order-4 max-sm:col-span-2 max-sm:p-0 max-sm:text-left">
+                    <span className="sm:hidden">Last seen </span>
+                    {relativeTime(fp.last_seen)}
+                  </td>
                 </tr>
               ))}
             </tbody>

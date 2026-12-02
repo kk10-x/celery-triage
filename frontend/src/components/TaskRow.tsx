@@ -22,7 +22,7 @@ export function TaskRow({ task, onReplay }: Props) {
 
   return (
     <div className="border-b border-border last:border-b-0">
-      <div className="flex items-center gap-3 px-4 py-2.5">
+      <div className="flex items-center gap-3 px-4 py-2.5 max-sm:flex-wrap max-sm:gap-y-1.5">
         <button
           onClick={() => setExpanded((v) => !v)}
           className="cursor-pointer text-xs text-foreground-muted hover:text-foreground"
@@ -30,7 +30,7 @@ export function TaskRow({ task, onReplay }: Props) {
         >
           {expanded ? "▾" : "▸"}
         </button>
-        <span className="flex-1 truncate text-sm">{task.exception_message || task.exception_type}</span>
+        <span className="min-w-0 flex-1 truncate text-sm max-sm:basis-3/4 max-sm:whitespace-normal max-sm:break-all">{task.exception_message || task.exception_type}</span>
         <span className="text-xs text-foreground-muted">{new Date(task.created_at).toLocaleString()}</span>
         <ReplayStatusBadge status={task.replay_status} />
         {task.replay_status === "pending" && (
